@@ -2,7 +2,7 @@
 
 # City population
 
-Population of cities by year, for both sexes and for females and males, from the UN Statistics Division (UNSD Demographic Statistics). The figures come from national statistical offices through the UN Demographic Yearbook.
+The UN gathers population counts for more than 5,000 cities in over 200 countries and areas, and some big cities are now shrinking: Seoul has lost about 600,000 people since 2010. Yearly figures since 1970 from national statistics offices, for the city itself or its wider urban area and by sex, from the UN Statistics Division. The figures come from national statistical offices through the UN Demographic Yearbook.
 
 Column definitions and types are in `datapackage.json`.
 

@@ -1,9 +1,13 @@
 {
-  "upkeep": {"mode": "living", "refresh": "annual", "workflow": ".github/workflows/actions.yml"},
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/actions.yml"
+  },
   "name": "population-city",
   "last_updated": "2026-08-10",
-  "title": "City Population Annual Timeseries (UN Statistics Division)",
-  "description": "Population of cities by year, for both sexes and for females and males, from the UN Statistics Division (UNSD Demographic Statistics, table: City population by sex, city and city type). Each data file comes with a file of the footnotes it refers to.",
+  "title": "City Populations Worldwide",
+  "description": "The UN gathers population counts for more than 5,000 cities in over 200 countries and areas, and some big cities are now shrinking: Seoul has lost about 600,000 people since 2010. Yearly figures since 1970 from national statistics offices, for the city itself or its wider urban area and by sex, from the UN Statistics Division.",
   "licenses": [
     {
       "name": "ODC-PDDL-1.0",
@@ -219,5 +223,82 @@
   "has_solutions": [
     "global-country-region-reference-data",
     "logistics"
+  ],
+  "views": [
+    {
+      "name": "seoul",
+      "title": "Seoul has lost about 600,000 people since 2010",
+      "description": "Population of the city of Seoul, from Korea's national statistics office via the UN.",
+      "resourceName": "unsd-citypopulation-year-both",
+      "specType": "plot",
+      "spec": {
+        "height": 340,
+        "marginLeft": 56,
+        "filter": [
+          {
+            "field": "City",
+            "eq": "SEOUL"
+          },
+          {
+            "field": "City type",
+            "eq": "City proper"
+          }
+        ],
+        "x": {
+          "label": null,
+          "tickFormat": "d"
+        },
+        "y": {
+          "grid": true,
+          "label": "Population",
+          "tickFormat": "~s",
+          "domain": [
+            9000000,
+            10200000
+          ]
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "Year",
+            "y": "Value",
+            "stroke": "#111827",
+            "sort": "Year",
+            "tip": true
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "Year": 2010,
+                "v": 10040000,
+                "label": "2010: 10.0 million"
+              }
+            ],
+            "x": "Year",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "middle",
+            "dy": -10
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "Year": 2022,
+                "v": 9420000,
+                "label": "2022: 9.4 million"
+              }
+            ],
+            "x": "Year",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "end",
+            "dx": -6,
+            "dy": 12
+          }
+        ]
+      }
+    }
   ]
 }
